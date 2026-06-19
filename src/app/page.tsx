@@ -8,6 +8,7 @@ import BackedByResearch from "@/components/BackedByResearch";
 import SocialProof from "@/components/SocialProof";
 import FoundingOffer from "@/components/FoundingOffer";
 import FAQ from "@/components/FAQ";
+import Waitlist from "@/components/Waitlist";
 import Footer from "@/components/Footer";
 import TrackEvent from "@/components/TrackEvent";
 import { PixelEvent } from "@/lib/analytics";
@@ -34,6 +35,7 @@ export default function HomePage() {
         <SocialProof />
         <FoundingOffer paymentsEnabled={paymentsEnabled} />
         <FAQ />
+        <Waitlist />
       </main>
       <Footer />
       {/* Meta Pixel ViewContent for the landing page. */}

@@ -310,6 +310,18 @@ export const socialProof = {
   ],
 };
 
+/** Waitlist band — low-friction interest capture (writes to Supabase). */
+export const waitlist = {
+  eyebrow: "Be first in line",
+  title: "Join the waitlist",
+  sub: "We're putting the finishing touches on Rouse. Drop your email and you'll be the first to know when we open, with founding-member perks for early sign-ups.",
+  placeholder: "you@email.com",
+  cta: "Join the waitlist",
+  privacy: "No spam, just a heads-up when we launch. Unsubscribe anytime.",
+  successTitle: "You're on the list.",
+  successBody: "Thanks for raising your hand. We'll email you the moment Rouse opens.",
+};
+
 export const faq = {
   eyebrow: "Good to know",
   title: "Questions people ask before starting",

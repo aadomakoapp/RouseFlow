@@ -223,7 +223,7 @@ async function resolveDb(): Promise<{ connectionString: string; viaHyperdrive: b
   return { connectionString: serverEnv.databaseUrl(), viaHyperdrive: false };
 }
 
-async function getSql(): Promise<Sql> {
+export async function getSql(): Promise<Sql> {
   if (!g.__pf_sql) {
     const { default: postgres } = await import("postgres");
     const { connectionString, viaHyperdrive } = await resolveDb();
