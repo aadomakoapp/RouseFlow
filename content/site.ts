@@ -83,13 +83,17 @@ export const checkIn = {
 
 /** Section 3 — the story / empathy block right below the hero. */
 export const story = {
+  // Small framing label above the block.
+  eyebrow: "Sound familiar?",
   paragraphs: [
     "We've all hit that wall. The 3pm crash. The morning after a salty dinner or one-too-many. The fog after a long flight. The day you wake up puffy and behind before it even starts.",
     "Your face and body tell on you: puffy, heavy, low.",
     "Rouse is the reset that wakes your system up from the inside: your own circulation, breath, and movement doing the work. It learns how you feel and gives you the right reset for the state you're in, in the time you've got.",
   ],
-  // Emphasised fragment inside paragraph 3 (rendered <em>).
+  // Key differentiator — gets a soft highlighter swipe in the resolution line.
   emphasis: "from the inside",
+  // Symptom words (in the second line) accented in warm coral.
+  accents: ["puffy", "heavy", "low"],
   aside: "(Coffee helps too. No judgment.)",
 };
 

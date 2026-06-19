@@ -149,4 +149,12 @@
     );
     background-size: 200% 100%;
   }
+  /* Hand-drawn highlighter swipe under text (editorial emphasis, multi-line safe). */
+  .mark-sage {
+    background-image: linear-gradient(180deg, transparent 58%, rgba(147, 180, 164, 0.55) 58%);
+    background-repeat: no-repeat;
+    padding-inline: 0.08em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 }
