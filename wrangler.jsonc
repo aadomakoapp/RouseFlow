@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rouse",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-23",
+  // Required for the Node.js runtime (postgres driver, node:crypto, etc.).
+  "compatibility_flags": ["nodejs_compat"],
+  // Custom domain — the `rouseflow.com` zone is on this Cloudflare account.
+  // Deploying with custom_domain routes provisions the domain + DNS records
+  // automatically (no workers.dev subdomain needed).
+  "routes": [
+    { "pattern": "rouseflow.com", "custom_domain": true },
+    { "pattern": "www.rouseflow.com", "custom_domain": true }
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // --- Database --------------------------------------------------------------
+  // Production connects through Cloudflare Hyperdrive, which pools + accelerates
+  // the Supabase Postgres connection (Workers can't reliably open raw TCP to the
+  // DB, so a direct DATABASE_URL connection times out). The Hyperdrive origin is
+  // the Supabase SESSION pooler; caching is disabled (the app does read-after-
+  // write). src/lib/db.ts auto-prefers this binding; DATABASE_URL is the fallback
+  // for local `next dev`.
+  //
+  // Recreate/rotate with:
+  //   npx wrangler hyperdrive create rouse-db \
+  //     --connection-string="<SUPABASE_SESSION_POOLER_URL>" --caching-disabled
+  // For local `npm run preview`, also export:
+  //   export WRANGLER_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE="<a Postgres URL>"
+  // `localConnectionString` is a NON-SECRET placeholder that only satisfies the
+  // local tooling (build/deploy) check — it is never used in production (real
+  // Workers use the Hyperdrive binding above). For local `dev`/`preview` against
+  // the real DB, the CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
+  // value in .env.local takes precedence over this.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "f50730a878e6403a8843219a9c7ad716",
+      "localConnectionString": "postgresql://postgres:postgres@localhost:5432/postgres"
+    }
+  ]
+
+  // --- Optional: R2 bucket for the Next.js incremental cache -----------------
+  // "r2_buckets": [
+  //   { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "rouse-cache" }
+  // ]
+}
