@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HeroCheckIn from "./HeroCheckIn";
 import HeroCarousel from "./HeroCarousel";
+import Fireflies from "./Fireflies";
 import { hero } from "@content/site";
 
 /**
@@ -12,6 +13,8 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-cream-50">
       <div className="wash-blush absolute inset-0 -z-10" aria-hidden="true" />
+      {/* Calming ambient light-motes drifting behind the hero content. */}
+      <Fireflies className="absolute inset-0 -z-10" />
       <div className="container-page grid items-center gap-8 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pb-20 lg:pt-16">
         {/* Copy + interactive check-in */}
         <div className="max-w-xl animate-fade-up">

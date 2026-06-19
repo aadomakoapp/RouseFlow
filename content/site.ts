@@ -90,7 +90,7 @@ export const story = {
   ],
   // Emphasised fragment inside paragraph 3 (rendered <em>).
   emphasis: "from the inside",
-  aside: "(Coffee helps too. We're not heroes.)",
+  aside: "(Coffee helps too. No judgment.)",
 };
 
 /** Trust strip — honest placeholders, clearly marked, easy to swap. */
