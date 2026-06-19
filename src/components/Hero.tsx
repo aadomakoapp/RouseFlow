@@ -12,10 +12,10 @@ import { hero } from "@content/site";
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-cream-50">
-      <div className="wash-blush absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="wash-blush absolute inset-0 z-0" aria-hidden="true" />
       {/* Calming ambient light-motes drifting behind the hero content. */}
-      <Fireflies className="absolute inset-0 -z-10" />
-      <div className="container-page grid items-center gap-8 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pb-20 lg:pt-16">
+      <Fireflies className="absolute inset-0 z-0" />
+      <div className="relative z-10 container-page grid items-center gap-8 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pb-20 lg:pt-16">
         {/* Copy + interactive check-in */}
         <div className="max-w-xl animate-fade-up">
           <h1 className="font-serif text-[2.4rem] font-bold leading-[1.07] text-ink sm:text-5xl lg:text-[3.3rem]">

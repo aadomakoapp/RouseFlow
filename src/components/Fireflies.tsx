@@ -15,12 +15,13 @@ import { useEffect, useRef } from "react";
  * - Purely decorative: pointer-events-none + aria-hidden.
  */
 
-// Warm glow colors sampled from the brand palette (gold-weighted for morning light).
+// Warm glow colors sampled from the brand palette. Deep enough to read as soft
+// motes against the light cream canvas (gold-weighted for a morning-light feel).
 const COLORS: Array<[number, number, number]> = [
-  [244, 206, 122], // gold-300
   [233, 182, 81], // gold-400
-  [244, 169, 138], // blush-300 (coral)
-  [147, 180, 164], // sage-300
+  [206, 154, 56], // gold-500
+  [236, 128, 94], // blush-500 (coral)
+  [118, 156, 137], // sage-400
 ];
 
 interface FirefliesProps {
@@ -29,7 +30,7 @@ interface FirefliesProps {
   density?: number;
 }
 
-export default function Fireflies({ className = "", density = 0.00006 }: FirefliesProps) {
+export default function Fireflies({ className = "", density = 0.0001 }: FirefliesProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -53,8 +54,8 @@ export default function Fireflies({ className = "", density = 0.00006 }: Firefli
       const sctx = s.getContext("2d");
       if (sctx) {
         const grd = sctx.createRadialGradient(SPRITE / 2, SPRITE / 2, 0, SPRITE / 2, SPRITE / 2, SPRITE / 2);
-        grd.addColorStop(0, `rgba(${r},${g},${b},0.85)`);
-        grd.addColorStop(0.25, `rgba(${r},${g},${b},0.32)`);
+        grd.addColorStop(0, `rgba(${r},${g},${b},0.95)`);
+        grd.addColorStop(0.22, `rgba(${r},${g},${b},0.5)`);
         grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
         sctx.fillStyle = grd;
         sctx.fillRect(0, 0, SPRITE, SPRITE);
@@ -81,18 +82,18 @@ export default function Fireflies({ className = "", density = 0.00006 }: Firefli
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
     const build = () => {
-      const count = Math.max(8, Math.min(28, Math.round(width * height * density)));
+      const count = Math.max(12, Math.min(38, Math.round(width * height * density)));
       motes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: rand(16, 42),
+        size: rand(18, 46),
         sprite: sprites[Math.floor(Math.random() * sprites.length)],
         vx: rand(-7, 7), // px/sec lateral drift
         vy: rand(-13, -4), // gentle upward rise
         swayAmp: rand(6, 18),
         swayFreq: rand(0.04, 0.16),
         swayPhase: rand(0, Math.PI * 2),
-        baseAlpha: rand(0.18, 0.42),
+        baseAlpha: rand(0.45, 0.85),
         twFreq: rand(0.3, 0.8),
         twPhase: rand(0, Math.PI * 2),
       }));
