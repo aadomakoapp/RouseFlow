@@ -18,6 +18,16 @@ export const brand = {
   email: "hello@rouse.app",
 };
 
+/**
+ * Single source of truth for the launch date. Surfaced across the page (hero
+ * badge, waitlist, FAQ, founding offer, footer) so the date is set in one place.
+ */
+export const launch = {
+  date: "July 13",
+  dateLong: "July 13th",
+  badge: "Launching July 13th",
+};
+
 export const nav = {
   links: [
     { label: "How it works", href: "#how-it-works" },
@@ -97,65 +107,6 @@ export const story = {
   aside: "(Coffee helps too. No judgment.)",
 };
 
-/** Trust strip — honest placeholders, clearly marked, easy to swap. */
-export const trustStrip = {
-  badges: [
-    { label: "Built to fit you, not a fixed routine", note: "" },
-    { label: "Loved by early testers", note: "placeholder, swap in real numbers" },
-    { label: "As seen on TikTok", note: "placeholder, add your handle/links" },
-  ],
-};
-
-export const featureSection = {
-  eyebrow: "One calm app",
-  title: "All your morning reset rituals in one place",
-  body: "No more juggling face-yoga videos, breathing apps and random gua sha tutorials. Rouse guides you through a single, gentle morning flow, tailored to how puffy you feel today.",
-  bullets: [
-    {
-      title: "Face massage & gua sha",
-      text: "Guided strokes to de-puff cheeks, jaw and under-eyes. Hands-only mode included.",
-    },
-    {
-      title: "Breathwork to wake up",
-      text: "Simple breathing to shake off grogginess and calm a racing mind.",
-    },
-    {
-      title: "Gentle bouncing & movement",
-      text: "Light, low-effort movement to get your whole body feeling less heavy.",
-    },
-    {
-      title: "Neck & shoulder release",
-      text: "Loosen overnight tension so you stand taller and feel lighter.",
-    },
-  ],
-  mockupCaption: "App preview placeholder, drop in your real screen here",
-};
-
-export const benefits = {
-  eyebrow: "Why everyone loves it",
-  title: "A reset for your face, your body, and your morning",
-  cards: [
-    {
-      icon: "face",
-      title: "De-puff your face",
-      text: "Target morning puffiness around the eyes, cheeks and jaw with guided gua sha and massage.",
-      cta: "Find my routine",
-    },
-    {
-      icon: "body",
-      title: "Wake up your body",
-      text: "Gentle bouncing and movement to feel less heavy and more energized, before coffee.",
-      cta: "Find my routine",
-    },
-    {
-      icon: "calm",
-      title: "A calm start to the day",
-      text: "Breathwork and a slow, intentional ritual to set a softer, steadier tone for your morning.",
-      cta: "Find my routine",
-    },
-  ],
-};
-
 export const howItWorks = {
   eyebrow: "How it works",
   title: "Not a pile of videos. A coach that knows how you feel.",
@@ -167,16 +118,16 @@ export const howItWorks = {
     },
     {
       number: "02",
-      title: "Get the one reset you need today.",
-      text: "Matched to how you feel and the minutes you actually have. The moves are put in the right order for you, based on how you feel and what's worked before. No scrolling, no guessing.",
+      title: "Get your treatment, in real time.",
+      text: "Rouse reads your state and serves one guided treatment, face lymph flow, breath, and movement, matched to how you feel and the minutes you have. No scrolling, no guessing.",
     },
     {
       number: "03",
-      title: "It learns and keeps you consistent.",
-      text: "Tracks what works, spots your patterns, and makes sure you actually show up tomorrow.",
+      title: "Every day is logged into your graph.",
+      text: "Each session is tracked, so Rouse builds a personal picture of you over time, spots your patterns, and keeps you showing up. Think of it as your everyday qi-gong.",
     },
   ],
-  microcopy: "Ordered for how you feel, not a generic playlist.",
+  microcopy: "Your everyday qi-gong, ordered for how you feel, not a generic playlist.",
 };
 
 /** Section 5 — what's actually in a reset + the private before/after feature. */
@@ -276,13 +227,6 @@ export const research = {
     "Rouse is a wellness and beauty ritual, not a medical treatment. These studies support the techniques we use; individual results vary, and the real magic is doing it daily.",
 } as const;
 
-export const mission = {
-  eyebrow: "Our promise",
-  title: "Mornings shouldn't feel like a fight with the mirror",
-  body: "We built Rouse for anyone who feels puffy, heavy, low or tense, whenever it hits: women, men and the whole family. Not another rigid routine. A soft ritual that bends to the time you've got and helps you feel like yourself again. Beauty and wellness, made gentle and doable.",
-  signature: "The Rouse team",
-};
-
 export const socialProof = {
   eyebrow: "Early tester love",
   title: "People are feeling the difference.",
@@ -314,7 +258,7 @@ export const socialProof = {
 export const waitlist = {
   eyebrow: "Be first in line",
   title: "Join the waitlist",
-  sub: "We're putting the finishing touches on Rouse. Drop your email and you'll be the first to know when we open, with founding-member perks for early sign-ups.",
+  sub: "Rouse opens July 13th. Drop your email and you'll be first in line on launch day, with founding-member perks reserved for early sign-ups.",
   placeholder: "you@email.com",
   cta: "Join the waitlist",
   privacy: "No spam, just a heads-up when we launch. Unsubscribe anytime.",
@@ -344,7 +288,7 @@ export const faq = {
     },
     {
       q: "When does it launch?",
-      a: "Soon. Founding Members get first access the moment it's ready.",
+      a: "July 13th. Founding Members get first access on launch day, before the public.",
     },
   ],
 };
@@ -352,8 +296,12 @@ export const faq = {
 /** Section 8 — Founding Member offer shown on the landing page itself. */
 export const foundingSection = {
   eyebrow: "Founding Member",
-  title: "Become a Founding Member.",
-  body: "Get Rouse for life at the founding price, plus your own Rouse gua sha shipped to your door.",
+  title: "Your everyday qi-gong, for the price of a coffee.",
+  body: "A lymph coach runs about $90 a session. Rouse gives you a guided treatment matched to how you feel, every single day, for $5.99 a month, founding price locked for life. Founding Members get in first on launch day, July 13th.",
+  // Surfaced near the CTA so the launch date anchors the offer.
+  launchNote: "Founding Members unlock Rouse first, on launch day (July 13th).",
+  // Heading above the perks list.
+  perksTitle: "Everything you get",
   cta: "Claim my founding spot",
   ctaProcessing: "Starting checkout…",
   // Shown when Stripe isn't configured in this environment.
@@ -390,18 +338,18 @@ export const footer = {
     },
   ],
   appStores: {
-    note: "Coming soon to",
+    note: "Launching July 13th on",
     badges: ["App Store", "Google Play"],
   },
   disclaimer:
-    "Rouse is a wellness and beauty ritual, not a medical device or treatment. Not intended to diagnose, treat, or cure any condition.",
+    "Rouse is a wellness and beauty ritual, not a medical device or medical treatment. Not intended to diagnose, treat, or cure any condition.",
   copyright: `© ${new Date().getFullYear()} Rouse. All rights reserved.`,
 };
 
 export const thankYou = {
   confirmedTitle: "You're a Founding Member 🎉",
   confirmedSub:
-    "Your lifetime founding spot is locked in. We can't wait to make your off-days easier, and you got in at the lowest price we'll ever offer.",
+    "Your founding price is locked in for life ($5.99/month, the lowest we'll ever offer). We can't wait to make your off-days easier.",
   pendingTitle: "You're on the list 💌",
   pendingSub:
     "Your personalized plan is saved and your spot is reserved. Keep an eye on your inbox for early access.",

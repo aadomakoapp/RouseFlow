@@ -325,7 +325,7 @@ export const resultsCopy = {
   },
   offerHeading: "Become a Founding Member",
   offerSub:
-    "Lock in lifetime access at the lowest price we'll ever offer. Public price will be the annual plan.",
+    "Lock in founding pricing, $5.99/month for life, the lowest we'll ever offer. A lymph coach runs about $90 a session.",
   ctaLabel: "Claim my founding spot",
   ctaProcessing: "Starting secure checkout…",
   // Shown when Stripe isn't configured yet (dev/preview).

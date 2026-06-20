@@ -24,7 +24,6 @@ export default function Footer() {
                   >
                     <span className="h-2 w-2 rounded-full bg-sage-400" aria-hidden="true" />
                     {badge}
-                    <span className="text-ink-faint">· soon</span>
                   </span>
                 ))}
               </div>

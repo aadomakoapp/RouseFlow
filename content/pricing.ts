@@ -7,25 +7,25 @@ export const pricing = {
   currency: "usd",
   currencySymbol: "$",
 
-  /** The founding (pre-sale) lifetime offer shown on the paywall. */
+  /** The founding (pre-sale) monthly price shown on the paywall. */
   founding: {
-    amount: 2400, // $24.00
-    display: "$24",
-    cadence: "one-time · lifetime access",
+    amount: 599, // $5.99 / month
+    display: "$5.99",
+    cadence: "per month · founding price, locked for life",
   },
 
-  /** The "normal" price we anchor against (shown struck-through). */
+  /** What we anchor against: an in-person lymph coach (shown struck-through). */
   normal: {
-    amount: 3999, // $39.99
-    display: "$39.99",
-    cadence: "per year",
+    amount: 9000, // ~$90 a session
+    display: "$90",
+    cadence: "a session with a lymph coach",
   },
 
   /** Stripe product/line-item naming (used when STRIPE_PRICE_ID is not set). */
   product: {
-    name: "Rouse: Founding Member (Lifetime + gua sha)",
+    name: "Rouse: Founding Member",
     description:
-      "Lifetime access to the Rouse app at the founding-member price, plus a real Rouse gua sha shipped to your door. Includes every reset routine, your personalized reset loop, progress tracking, and all future updates.",
+      "Your everyday qi-gong: a guided treatment matched to how you feel, every day, for $5.99/month at the founding price (locked for life). Includes every reset (face lymph flow, breathwork, gentle movement, release), real-time recommendations, and your personal progress graph.",
   },
 
   /**
@@ -51,11 +51,24 @@ export const pricing = {
 
   guarantee: "7-day money-back guarantee. Cancel anytime, no questions asked.",
 
+  /**
+   * The headline physical bonus — pulled OUT of the perks list and shown in its
+   * own loud callout so it lands as a real, tangible "free gift," not a bullet.
+   */
+  bonus: {
+    tag: "Free founding bonus",
+    title: "A real Rouse gua sha, shipped to your door",
+    detail:
+      "The hand-finished stone tool that powers every reset. Yours free with Founding membership, shipped worldwide. Not sold separately yet.",
+    note: "Founding Members only",
+  },
+
   perks: [
-    "Lifetime access to every reset",
-    "Your personalized reset loop",
-    "A real Rouse gua sha, shipped to your door (Founding Members only)",
-    "Early access before public launch",
+    "A guided treatment matched to how you feel, in real time",
+    "Every day logged into your personal progress graph",
+    "All resets: face lymph flow, breathwork, gentle movement, release",
+    "Founding price locked for life, $5.99/month, never goes up",
+    "First access on launch day, before the public",
     "Founding Member badge in the app",
   ],
 } as const;

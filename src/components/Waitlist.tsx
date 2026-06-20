@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { getStoredAttribution } from "@/lib/attribution";
 import { PixelEvent, track } from "@/lib/analytics";
-import { waitlist as copy } from "@content/site";
+import { waitlist as copy, launch } from "@content/site";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -44,6 +44,10 @@ export default function Waitlist() {
     <section id="waitlist" className="section">
       <div className="container-page">
         <div className="wash-sage relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-sage-200 bg-cream-50 px-6 py-12 text-center shadow-soft sm:px-12 sm:py-14">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-sage-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-sage-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-sage-500" aria-hidden="true" />
+            {launch.badge}
+          </p>
           <p className="eyebrow mb-3">{copy.eyebrow}</p>
           <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl text-balance">
             {copy.title}
